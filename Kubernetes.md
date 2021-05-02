@@ -1,10 +1,11 @@
 # Installation
 ## Kubernetes Cluster installation via kubeadm
 
-* On the master node init the cluster using 192.169.0.0 as pod network
+* On the master node init the cluster using 192.169.0.0/16 as pod network
 * If have Proxy include the ips of the local nodes inside the NO_PROXY variable and pass the env. to sudo
+```
 sudo -E kubeadm init --pod-network-cidr=192.168.0.0/16
-
+```
 * Execute the following post-initialization commands: 
 ```
   mkdir -p $HOME/.kube
