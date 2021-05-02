@@ -88,9 +88,15 @@ Create a namespace for logging
 ```
 kubectl create namespace logging
 ```
-Install elastic search using helm3:
+Install EFL using helm3:
 ``` 
 sudo -E helm install   elasticsearch elastic/elasticsearch -n logging
+cd <valserv-repo>/kube/logging/logstash
+sudo -E helm install logstash. --namespace logging
+cd <valserv-repo>/kube/logging/filebeat
+sudo -E helm install filebeat . --namespace logging
+sudo -E helm upgrade --install kibana elastic/kibana -n logging
+
 ```
 ## Useful Kubernetes Commands
 
