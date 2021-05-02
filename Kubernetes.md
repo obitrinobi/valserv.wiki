@@ -66,6 +66,7 @@ my-nfs-server holds the ip of the nfd server and my-mount-path the target path t
 
 ## Logging
 ## Useful Kubernetes Commands
-´´´
+```
 kubectl get storageclass - list all storage classes on the cluster
-´´´
+
+```
