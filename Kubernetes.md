@@ -74,7 +74,9 @@ Install elastic search using helm3:
 sudo -E helm install   elasticsearch elastic/elasticsearch -n logging
 ```
 ## Useful Kubernetes Commands
+
 ```
+kubectl get pods --all-namespaces -o wide - list all pods on the cluster
 kubectl get storageclass - list all storage classes on the cluster
 
 ```
