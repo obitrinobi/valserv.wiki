@@ -65,6 +65,14 @@ sudo -E helm install --set nfs.server=my-nfs-server --set nfs.path=my-mount-path
 my-nfs-server holds the ip of the nfd server and my-mount-path the target path to be mounted
 
 ## Logging
+Create a namespace for logging
+```
+kubectl create namespace logging
+```
+Install elastic search using helm3:
+``` 
+sudo -E helm install   elasticsearch elastic/elasticsearch -n logging
+```
 ## Useful Kubernetes Commands
 ```
 kubectl get storageclass - list all storage classes on the cluster
