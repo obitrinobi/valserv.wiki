@@ -1,6 +1,8 @@
 # Installation
 
-## Storage 
+## Dynamic Storage Configuration
+* 1. VIA NFS
+
 We rely on dynamic provisioning using NFS Storage Provider. To install NFS client provisioner use the following command:
 
 sudo -E helm install --set nfs.server=my-nfs-server --set nfs.path=my-mount-path stable/nfs-client-provisioner --generate-name --set storageClass.defaultClass=true
