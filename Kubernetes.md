@@ -65,7 +65,7 @@ There is an issue with kubernetes 1.20 and SelfLinks which have to be disabled!
 Current workaround is to edit /etc/kubernetes/manifests/kube-apiserver.yaml
 
 Under here:
-````
+```
 spec:
   containers:
   - command:
