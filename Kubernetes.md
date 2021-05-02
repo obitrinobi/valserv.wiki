@@ -59,6 +59,25 @@ kubectl create -f https://raw.githubusercontent.com/NVIDIA/k8s-device-plugin/v0.
 ### VIA NFS
 
 We rely on dynamic provisioning using NFS Storage Provider. To install NFS client provisioner use the following command:
+
+There is an issue with kubernetes 1.20 and SelfLinks which have to be disabled!
+
+Current workaround is to edit /etc/kubernetes/manifests/kube-apiserver.yaml
+
+Under here:
+````
+spec:
+  containers:
+  - command:
+    - kube-apiserver
+Add this line:
+- --feature-gates=RemoveSelfLink=false
+```
+Then do this:
+```
+kubectl apply -f /etc/kubernetes/manifests/kube-apiserver.yaml
+```
+
 ```
 sudo -E helm install --set nfs.server=my-nfs-server --set nfs.path=my-mount-path stable/nfs-client-provisioner --generate-name --set storageClass.defaultClass=true
 ```
