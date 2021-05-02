@@ -6,11 +6,11 @@
 sudo -E kubeadm init --pod-network-cidr=192.168.0.0/16
 
 * Execute the following post-initialization commands: 
-'''
+```
   mkdir -p $HOME/.kube
   sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
   sudo chown $(id -u):$(id -g) $HOME/.kube/config
-'''
+```
 
 * Install a SDN: Cilium 
 kubectl create -f https://raw.githubusercontent.com/cilium/cilium/v1.9/install/kubernetes/quick-install.yaml
