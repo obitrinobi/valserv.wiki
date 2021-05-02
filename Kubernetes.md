@@ -1,7 +1,8 @@
 # Installation
 
 ## Dynamic Storage Configuration
-* 1. VIA NFS
+
+1. VIA NFS
 
 We rely on dynamic provisioning using NFS Storage Provider. To install NFS client provisioner use the following command:
 
